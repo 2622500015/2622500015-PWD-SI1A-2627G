@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.0
+-- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Nov 24, 2026 at 05:11 AM
--- Server version: 8.0.30
--- PHP Version: 8.1.10
+-- Generation Time: Dec 01, 2026 at 01:47 PM
+-- Server version: 8.4.3
+-- PHP Version: 8.3.36
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -44,8 +44,10 @@ CREATE TABLE `tbl_kontak_2622500015` (
 --
 
 INSERT INTO `tbl_kontak_2622500015` (`id`, `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, `pesan`) VALUES
-(1, 'Shayla', 'shayla@gmail.com', 2, '2026-11-24', 'SARAN', 'HTML, CSS', 'SI', 'Oke hebad hebad'),
-(2, 'Marceng', 'marceng@gmail.com', 2, '2026-11-24', 'SARAN', 'HTML, CSS', 'SI', 'Gak, gak hebad hebad');
+(1, 'shayla', 'shayla@gmail.com', 1, '2026-11-24', 'minat', 'HTML, CSS', 'SI', 'Oke Hebad'),
+(2, 'marceng', 'marceng@gmail.com', 1, '2026-11-24', 'minat', 'HTML, CSS', 'SI', 'Gak hebad'),
+(3, 'Makalah', 'makalah@gmail.com', 1, '2008-03-18', 'saran', 'HTML, CSS', 'SI', 'Hebad ga ya?'),
+(4, 'Jesie', 'jesie@gmail.com', 1, '2008-09-12', 'saran', 'HTML, CSS', 'SI', 'Kayaknya hebad deh');
 
 --
 -- Indexes for dumped tables
@@ -65,7 +67,7 @@ ALTER TABLE `tbl_kontak_2622500015`
 -- AUTO_INCREMENT for table `tbl_kontak_2622500015`
 --
 ALTER TABLE `tbl_kontak_2622500015`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
