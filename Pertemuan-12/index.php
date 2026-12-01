@@ -303,7 +303,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
       <p>&copy; <?= date("Y"); ?> <?= bersihkan($namaMahasiswa); ?> [<?= bersihkan($nim); ?>]</p>
     </footer>
     <hr>
-    <a href="../">Kembali Ke Halaman Utama</a>
+    <a href="../">Kembali ke Halaman Utama</a>
     <script src="script.js"></script>
   </body>
 
