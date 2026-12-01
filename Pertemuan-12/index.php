@@ -102,6 +102,35 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $sqlInsert = "INSERT INTO tbl_kontak_2622500015
                  (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
                  VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+    
+    $stmt = mysqli_prepare($koneksi, $sqlInsert);
+    if ($stmt) {
+    mysqli_stmt_bind_param(
+    $stmt,
+    "ssisssss",
+    $nama,
+    $email,
+    $semesterValid,
+    $tanggal,
+    $jenisPesan,
+    $minat,
+    $prodi,
+    $pesan
+    );
+
+        
+    } else {
+        $_SESSION["form_errors"] = [
+            "Kueri penyimpanan data gagal disiapkan."
+        ];
+
+        $_SESSION["old_input"] = $oldInput;
+        unset($_SESSION["status_validasi"]);
+    }
+
+
+
+
 
 /* echo "<pre>";
 var_dump($dataKontak);
