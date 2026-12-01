@@ -145,8 +145,33 @@ mysqli_stmt_close($stmt);
     }
 
 
+    header("Location: index.php#contact");
+    exit;
 
+    $_SESSION["status_validasi"] =
+    "Data berhasil disimpan ke database.";
 
+    $errors = $_SESSION["form_errors"] ?? [];
+    $statusValidasi = $_SESSION["status_validasi"] ?? "";
+
+    <?php if (count($errors) > 0): ?>
+      <ul class="form-feedback-error">
+        <?php foreach ($errors as $error): ?>
+          <li><?= bersihkan($error); ?></li>
+        <?php endforeach; ?>
+      </ul>
+    <?php elseif ($statusValidasi !== ""): ?>
+      <p class="form-feedback-success">
+        <?= bersihkan($statusValidasi); ?>
+      </p>
+    <?php endif; ?>
+
+    $_SESSION["old_input"] = $oldInput;
+    $oldInput = $_SESSION["old_input"] ?? [];
+    value="<?= htmlspecialchars($oldInput["nama"] ?? "", ENT_QUOTES, "UTF-8") ?>" />
+    <?= ($oldInput["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : "" ?>
+    htmlspecialchars($oldInput["nama"] ?? "", ENT_QUOTES, "UTF-8")
+    
 
 /* echo "<pre>";
 var_dump($dataKontak);
