@@ -15,6 +15,11 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
   $dataKontak[] = $baris;
 }
 
+$errors = [];
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+}
+
 /* echo "<pre>";
 var_dump($dataKontak);
 echo "</pre>"; */
