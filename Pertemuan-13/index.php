@@ -192,15 +192,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
           unset($_SESSION["form_errors"]);
           unset($_SESSION["old_input"]);
-        
-          $modeEdit = isset($_GET["id"]);
-          $recordDitemukan = ($dataEdit !== null);
-
-          $nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
-
-          $minatForm = $recordDitemukan
-              ? array_map("trim", explode(",", $dataEdit["minat"]))
-              : ($oldInput["minat"] ?? []);
 
         } else {
           $_SESSION["form_errors"] = [
@@ -233,6 +224,14 @@ $oldInput = $_SESSION["old_input"] ?? [];
 unset($_SESSION["form_errors"]);
 unset($_SESSION["status_validasi"]);
 unset($_SESSION["old_input"]);
+
+$modeEdit = isset($_GET["id"]);
+$recordDitemukan = ($dataEdit !== null);
+
+$nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
+$minatForm = $recordDitemukan
+? array_map("trim", explode(",", $dataEdit["minat"]))
+: ($oldInput["minat"] ?? []);
 
 $nim = "2622500015";
 $namaMahasiswa = "Muhammad Nabil Farhan Hariry";
@@ -412,8 +411,10 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
         </p>
       <?php endif; ?>
 
-      <form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php"
-      method="post" novalidate>
+      <form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
+        <?= !$modeEdit ? 'data-validation="contact"' : '' ?>
+        action="index.php" method="post" novalidate
+        <?= $modeEdit ? 'onsubmit="return false;"' : '' ?>>
               <p class="form-feedback" data-form-feedback aria-live="polite"></p>
 
               <div class="form-group">
@@ -480,8 +481,15 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
                   required><?= bersihkan($nilaiForm["pesan"] ?? "") ?></textarea>
               </div>
 
-              <button type="submit">Kirim</button>
-              <button type="reset">Batal</button>
+              <?php if ($modeEdit): ?>
+                <p>
+                  Formulir edit sedang dalam tahap penyajian data.
+                  Penyimpanan perubahan akan diterapkan pada P14.
+                </p>
+              <?php else: ?>
+                  <button type="submit">Kirim</button>
+                  <button type="reset">Batal</button>
+              <?php endif; ?>
             </form>
 
             <?php if (isset($_GET["id"])): ?>
