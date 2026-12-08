@@ -192,6 +192,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
           unset($_SESSION["form_errors"]);
           unset($_SESSION["old_input"]);
+        
+          $modeEdit = isset($_GET["id"]);
+          $recordDitemukan = ($dataEdit !== null);
+
+          $nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
+
         } else {
           $_SESSION["form_errors"] = [
             "Data gagal disimpan ke database."
