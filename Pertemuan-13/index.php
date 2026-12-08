@@ -95,7 +95,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       $errors[] = "Pilih minimal satu topik yang diminati.";
     }
 
-    if (!in_array($prodi, ["SI", "TI"], true)) {
+    if (!in_array($prodi, ["SI", "TI", "BD"], true)) {
       $errors[] = "Program studi tidak valid.";
     }
 
