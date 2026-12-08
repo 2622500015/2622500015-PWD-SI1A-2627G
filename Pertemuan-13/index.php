@@ -15,6 +15,23 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
   $dataKontak[] = $baris;
 }
 
+$pesanEdit = "";
+$dataEdit = null;
+
+if (isset($_GET["id"])) {
+    $idInput = is_string($_GET["id"]) ? trim($_GET["id"]) : "";
+    $idValid = filter_var(
+    $idInput,
+    FILTER_VALIDATE_INT,
+    ["options" => ["min_range" => 1]]
+    );
+    if ($idValid === false) {
+    $pesanEdit = "ID data tidak valid.";
+    } else {
+
+    }
+}
+
 $errors = [];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
@@ -431,6 +448,10 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
               <button type="submit">Kirim</button>
               <button type="reset">Batal</button>
             </form>
+
+            <?php if (isset($_GET["id"])): ?>
+                <p><?= bersihkan($pesanEdit); ?></p>
+            <?php endif; ?>
 
             <article id="hasilKontak" class="submission-result" aria-live="polite">
               <h3>Data Kontak dari Basis Data</h3>

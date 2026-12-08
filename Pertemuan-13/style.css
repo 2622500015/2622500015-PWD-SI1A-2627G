@@ -153,6 +153,10 @@ section {
     margin-bottom: 16px;
 }
 
+#contact h3 {
+    color: #003366;
+}
+
 .form-group {
     margin: 12px 0;
 }
