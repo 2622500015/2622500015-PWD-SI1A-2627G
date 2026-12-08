@@ -198,6 +198,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
           $nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
 
+          $minatForm = $recordDitemukan
+              ? array_map("trim", explode(",", $dataEdit["minat"]))
+              : ($oldInput["minat"] ?? []);
+
         } else {
           $_SESSION["form_errors"] = [
             "Data gagal disimpan ke database."
