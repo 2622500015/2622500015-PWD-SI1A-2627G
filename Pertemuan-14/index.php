@@ -395,9 +395,8 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 
     <p>
       Kunjungi
-      <a target="_blank" href="https://github.com/<?= bersihkan(PROFIL_GITHUB); ?>">profil GitHub
-      saya</a>.
-      </p>
+      <a target="_blank" href="https://github.com/<?= bersihkan(PROFIL_GITHUB); ?>">profil GitHub saya</a>.
+    </p>
 
       <?php if (count($errors) > 0): ?>
         <ul class="form-feedback-error">
