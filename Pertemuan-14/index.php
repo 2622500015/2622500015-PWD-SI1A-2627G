@@ -85,46 +85,24 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
   }
   
-  }
+  $nama = is_string($_POST["nama"] ?? null) ? trim($_POST["nama"]) : "";
+  $email = is_string($_POST["email"] ?? null) ? trim($_POST["email"]) : "";
+  $semesterForm = is_string($_POST["semester"] ?? null) ? trim($_POST["semester"]) : "";
+  $tanggal = is_string($_POST["tanggal"] ?? null) ? trim($_POST["tanggal"]) : "";
+  $jenisPesan = is_string($_POST["jenis_pesan"] ?? null) ? trim($_POST["jenis_pesan"]) : "";
+  $prodi = is_string($_POST["prodi"] ?? null) ? trim($_POST["prodi"]) : "";
+  $pesan = is_string($_POST["pesan"] ?? null) ? trim($_POST["pesan"]) : "";
 
-  $nama = is_string($_POST["nama"] ?? null)
-    ? trim($_POST["nama"])
-    : "";
-  
-  $email = is_string($_POST["email"] ?? null)
-    ? trim($_POST["email"])
-    : "";
-
-  $semesterForm = is_string($_POST["semester"] ?? null)
-    ? trim($_POST["semester"])
-    : "";
-  
-  $tanggal = is_string($_POST["tanggal"] ?? null)
-    ? trim($_POST["tanggal"])
-    : "";
-
-  $jenisPesan = is_string($_POST["jenis_pesan"] ?? null)
-    ? trim($_POST["jenis_pesan"])
-    : "";
-
-  $prodi = is_string($_POST["prodi"] ?? null)
-    ? trim($_POST["prodi"])
-    : "";
-
-  $pesan = is_string($_POST["pesan"] ?? null)
-    ? trim($_POST["pesan"])
-    : "";
-
-    $minatInput = $_POST["minat"] ?? [];
-    $minatValid = [];
-
-    if (is_array($minatInput)) {
-      foreach ($minatInput as $pilihan) {
-        if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) {
-          $minatValid[] = $pilihan;
+  $minatInput = $_POST["minat"] ?? [];
+  $minatValid = [];
+  if (is_array($minatInput)) {
+    foreach ($minatInput as $pilihan) {
+      if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) {
+        $minatValid[] = $pilihan;
         }
       }
     }
+    $minatValid = array_values(array_unique($minatValid));
 
     if (strlen($nama) < 3 || strlen($nama) > 50) {
       $errors[] = "Nama harus diisi 3 sampai 50 karakter.";
@@ -438,7 +416,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
       <form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
         <?= !$modeEdit ? 'data-validation="contact"' : '' ?>
         action="index.php" method="post" novalidate>
-        <?= $modeEdit ? 'onsubmit="return false;"' : '' ?>>
+        <?= $modeEdit ? 'onsubmit="return false;"' : '' ?>
         
         <?php if ($modeEdit && $recordDitemukan): ?>
           <input type="hidden" name="aksi" value="update" />
@@ -451,8 +429,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 
               <div class="form-group">
                 <label for="nama">Nama Lengkap</label><br />
-                <input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama
-                lengkap" 
+                <input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" 
                 minlength="3" maxlength="50" required
                 value="<?= bersihkan($nilaiForm["nama"] ?? "") ?>" />
               </div>
