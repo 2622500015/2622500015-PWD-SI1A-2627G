@@ -135,7 +135,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       $_SESSION["old_input"] = $oldInput;
       unset($_SESSION["status_validasi"]);
     } elseif ($aksiForm === "update") {
-    $sqlCek = "SELECT id FROM tbl_kontak_nim WHERE id = ?";
+    $sqlCek = "SELECT id FROM tbl_kontak_2622500015 WHERE id = ?";
     $stmtCek = mysqli_prepare($koneksi, $sqlCek);
     $recordAda = false;
 
@@ -157,7 +157,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       $_SESSION["old_input"] = $oldInput;
     } else {
       $minat = implode(", ", $minatValid);
-      $sqlUpdate = "UPDATE tbl_kontak_nim SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan =
+      $sqlUpdate = "UPDATE tbl_kontak_2622500015 SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan =
       ?, minat = ?, prodi = ?, pesan = ? WHERE id = ?";
       $stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
       if ($stmtUpdate) {
@@ -183,6 +183,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       }
 
       mysqli_stmt_close($stmtUpdate);
+      } else {
+        $_SESSION["form_errors"] = ["Kueri UPDATE gagal disiapkan."];
+        $_SESSION["old_input"] = $oldInput;
       }
     }
 
