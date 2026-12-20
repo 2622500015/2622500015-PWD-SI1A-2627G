@@ -84,6 +84,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       exit;
     }
   }
+  
+  }
 
   $nama = is_string($_POST["nama"] ?? null)
     ? trim($_POST["nama"])
