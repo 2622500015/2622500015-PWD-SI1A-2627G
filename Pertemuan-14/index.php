@@ -263,10 +263,10 @@ unset($_SESSION["blokir_form"]);
 $modeEdit = isset($_GET["id"]);
 $recordDitemukan = ($dataEdit !== null);
 
-$nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
-$minatForm = $recordDitemukan
-? array_map("trim", explode(",", $dataEdit["minat"]))
-: ($oldInput["minat"] ?? []);
+$nilaiForm = ($recordDitemukan && !$hasOldInput) ? $dataEdit : $oldInput;
+$minatForm = ($recordDitemukan && !$hasOldInput)
+  ? array_map("trim", explode(",", $dataEdit["minat"]))
+  : ($oldInput["minat"] ?? []);
 
 $nim = "2622500015";
 $namaMahasiswa = "Muhammad Nabil Farhan Hariry";
