@@ -131,11 +131,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     ];
 
     if (count($errors) > 0) {
-
       $_SESSION["form_errors"] = $errors;
       $_SESSION["old_input"] = $oldInput;
       unset($_SESSION["status_validasi"]);
-    
+    } elseif ($aksiForm === "update") {
+
+    } else {
+  
+
     } else {
       $minat = implode(", ", $minatValid);
       $sqlInsert = "INSERT INTO tbl_kontak_2622500015
