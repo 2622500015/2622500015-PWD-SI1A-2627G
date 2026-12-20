@@ -7,7 +7,7 @@
 Pada pertemuan ke-empat belas membahas CRUD - UPDATE II: Validasi dan Penyimpanan Perubahan Data.
 
 ### Materi yang dibahas:
-1. ****
+1. **.**
 ### Tujuan Pembelajaran
 - 
 
