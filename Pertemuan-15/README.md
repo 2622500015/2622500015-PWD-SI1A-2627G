@@ -7,7 +7,7 @@
 Pada pertemuan ke-lima belas membahas CRUD - DELETE melalui POST dan Persiapan UAS.
 
 ### Materi yang dibahas:
-1. ****
+1. **.**
 ### Tujuan Pembelajaran
 - 
 
