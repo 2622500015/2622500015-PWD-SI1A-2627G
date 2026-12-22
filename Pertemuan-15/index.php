@@ -72,6 +72,20 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     exit;
   }
 
+  if ($aksiForm === "hapus") {
+    $idInput = is_string($_POST["id"] ?? null) ? trim($_POST["id"]) : "";
+    $idHapus = filter_var($idInput, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
+
+    if ($idHapus === false) {
+        $_SESSION["form_errors"] = ["ID data tidak valid. Penghapusan tidak dapat dilakukan."];
+        unset($_SESSION["status_validasi"], $_SESSION["old_input"]);
+    } else {
+
+    }
+    header("Location: index.php#contact");
+    exit;
+    }
+
   if ($aksiForm === "update") {
     $idInput = is_string($_POST["id"] ?? null) ? trim($_POST["id"]) : "";
     $idUpdate = filter_var($idInput, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
