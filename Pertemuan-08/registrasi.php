@@ -51,7 +51,6 @@ $pesanKesalahan .= 'Pesan wajib diisi. ';
 if (trim($jumlah) !== '') {
 $jumlahValid = filter_var(
 $jumlahform
-FILTER_VALIDATE_INT
 );
 
 if (
